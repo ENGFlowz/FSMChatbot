@@ -1,0 +1,369 @@
+{
+    "engine": {
+      "name": "Chef Assistant",
+      "version": "2.0",
+      "domain": "Cooking & Culinary Arts",
+      "description": "Interactive culinary tutor with recipe guidance and cooking techniques",
+      "default_state": "Welcome",
+      "classification_method": "keyword",
+      "use_advanced_nlp": true,
+      "use_stemming": true,
+      "unknown_threshold": 0.2,
+      "show_debug_info": false,
+      "show_processing_time": false
+    },
+    
+    "intents": {
+      "greeting": {
+        "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "greetings", "what's up", "howdy", "yo"],
+        "patterns": ["\\b(hello|hi|hey|greetings|howdy|yo)\\b"],
+        "confidence_threshold": 0.3,
+        "priority": 5,
+        "training_examples": [
+          "hello chef",
+          "hi there",
+          "hey what's cooking",
+          "good morning",
+          "good afternoon",
+          "howdy chef",
+          "greetings master chef",
+          "yo what's good",
+          "sup chef",
+          "hiya"
+        ]
+      },
+      
+      "start_cooking": {
+        "keywords": ["start", "cook", "begin", "teach", "learn cooking", "recipe", "kitchen", "prepare"],
+        "patterns": ["start\\s+cooking", "begin\\s+cooking", "teach\\s+me", "learn\\s+cooking", "I\\s+want\\s+to\\s+cook"],
+        "confidence_threshold": 0.4,
+        "priority": 8,
+        "training_examples": [
+          "I want to start cooking",
+          "let's begin cooking",
+          "teach me to cook",
+          "I'd like to learn cooking",
+          "start the lesson",
+          "begin cooking tutorial",
+          "show me how to cook",
+          "help me in the kitchen",
+          "train me to cook",
+          "I'm ready to cook"
+        ]
+      },
+      
+      "select_cuisine": {
+        "keywords": ["italian", "chinese", "mexican", "indian", "french", "japanese", "thai", "mediterranean", "american", "baking", "desserts", "breakfast"],
+        "patterns": ["(italian|chinese|mexican|indian|french|japanese|thai|mediterranean|american|baking|desserts?|breakfast)"],
+        "confidence_threshold": 0.3
+      },
+      
+      "question": {
+        "keywords": ["what", "how", "why", "explain", "tell me", "describe", "define", "show", "demonstrate"],
+        "patterns": ["(what|how|why)\\s+(?:is|are|does|do)\\s+(.+)", "explain\\s+(.+)", "tell\\s+me\\s+about", "describe\\s+(.+)"],
+        "confidence_threshold": 0.2,
+        "priority": 6,
+        "training_examples": [
+          "what is braising",
+          "how do I make pasta",
+          "why use butter",
+          "explain knife techniques",
+          "tell me about seasoning",
+          "what are the differences",
+          "how can I improve",
+          "describe this technique",
+          "what's the secret",
+          "show me how to sear",
+          "demonstrate chopping",
+          "define mise en place",
+          "what makes food tasty"
+        ]
+      },
+      
+      "change_cuisine": {
+        "keywords": ["change", "different", "new cuisine", "another", "switch", "move on", "next"],
+        "patterns": ["change\\s+cuisine", "new\\s+cuisine", "different\\s+cuisine", "switch\\s+cuisines", "move\\s+on"],
+        "confidence_threshold": 0.5,
+        "priority": 7,
+        "training_examples": [
+          "change cuisine",
+          "new cuisine please",
+          "different cuisine",
+          "another cuisine",
+          "let's change styles",
+          "switch cuisines",
+          "pick a new cuisine",
+          "move on to something else",
+          "I'm bored with this",
+          "something different please"
+        ]
+      },
+      
+      "help": {
+        "keywords": ["help", "commands", "what can you do", "options", "menu"],
+        "patterns": ["help", "commands", "what\\s+can\\s+you\\s+do", "options", "menu"],
+        "confidence_threshold": 0.6,
+        "priority": 8,
+        "training_examples": [
+          "help",
+          "what commands do you have",
+          "what can you do",
+          "show me options",
+          "menu",
+          "what cuisines",
+          "list commands"
+        ]
+      },
+      
+      "recipe": {
+        "keywords": ["recipe", "recipes", "ingredients", "steps", "instructions", "how to make"],
+        "patterns": ["recipe", "recipes", "how\\s+to\\s+make", "ingredients", "instructions"],
+        "confidence_threshold": 0.5,
+        "priority": 6,
+        "training_examples": [
+          "give me a recipe",
+          "show me recipes",
+          "how to make this",
+          "what ingredients",
+          "recipe for pasta",
+          "cooking instructions"
+        ]
+      },
+      
+      "techniques": {
+        "keywords": ["technique", "techniques", "method", "skill", "knife skills", "cooking method"],
+        "patterns": ["technique", "techniques", "method", "skill", "knife\\s+skills"],
+        "confidence_threshold": 0.5,
+        "priority": 6,
+        "training_examples": [
+          "show me techniques",
+          "cooking techniques",
+          "knife techniques",
+          "what methods",
+          "cooking skills",
+          "culinary techniques"
+        ]
+      },
+      
+      "encouragement": {
+        "keywords": ["thanks", "thank you", "awesome", "delicious", "tasty", "great", "amazing", "helpful"],
+        "patterns": ["(thanks?|thank\\s+you|awesome|delicious|tasty|great|amazing|helpful)"],
+        "confidence_threshold": 0.4,
+        "priority": 4,
+        "training_examples": [
+          "thanks chef",
+          "thank you",
+          "that's delicious",
+          "tasty recipe",
+          "great technique",
+          "amazing dish",
+          "very helpful",
+          "appreciate it",
+          "you're the best chef"
+        ]
+      },
+      
+      "confusion": {
+        "keywords": ["confused", "lost", "don't understand", "unclear", "hard", "difficult", "complicated"],
+        "patterns": ["(confused|lost|don't\\s+understand|unclear|hard|difficult|complicated)"],
+        "confidence_threshold": 0.4,
+        "priority": 6,
+        "training_examples": [
+          "I'm confused",
+          "I'm lost",
+          "I don't understand",
+          "this is unclear",
+          "too hard",
+          "very difficult",
+          "too complicated",
+          "makes no sense",
+          "can you simplify",
+          "I need help"
+        ]
+      },
+      
+      "exit": {
+        "keywords": ["bye", "goodbye", "exit", "quit", "stop", "done", "finished", "later"],
+        "patterns": ["\\b(bye|goodbye|exit|quit|stop|done|finished|later)\\b"],
+        "confidence_threshold": 0.6,
+        "priority": 9,
+        "training_examples": [
+          "bye chef",
+          "goodbye",
+          "exit kitchen",
+          "quit cooking",
+          "stop",
+          "see you later",
+          "I'm done cooking",
+          "that's all",
+          "end session",
+          "finished cooking",
+          "gotta go",
+          "catch you later"
+        ]
+      }
+    },
+    
+    "entities": {
+      "cuisines": {
+        "italian": ["italian", "pasta", "pizza", "risotto", "lasagna", "spaghetti", "marinara", "pesto"],
+        "chinese": ["chinese", "stir fry", "fried rice", "dumplings", "noodles", "wok", "soy sauce", "ginger"],
+        "mexican": ["mexican", "tacos", "burritos", "salsa", "guacamole", "enchiladas", "quesadillas", "cilantro"],
+        "indian": ["indian", "curry", "biryani", "naan", "tandoori", "masala", "turmeric", "cardamom"],
+        "french": ["french", "sauce", "roux", "braising", "confit", "soufflé", "coq au vin", "baguette"],
+        "baking": ["baking", "bread", "cake", "cookies", "pastry", "yeast", "flour", "oven"]
+      }
+    },
+    
+    "entity_mappings": {
+      "question_with_cuisine": {
+        "source_intent": "question",
+        "target_intent": "select_cuisine",
+        "entity_type": "cuisines",
+        "extract_entity_value": true
+      }
+    },
+    
+    "nlp_config": {
+      "lemma_rules": {
+        "cooking": "cook",
+        "recipes": "recipe",
+        "techniques": "technique",
+        "cuisines": "cuisine",
+        "ingredients": "ingredient",
+        "seasonings": "seasoning",
+        "kitchens": "kitchen",
+        "dishes": "dish",
+        "meals": "meal",
+        "flavors": "flavor",
+        "spices": "spice",
+        "vegetables": "vegetable",
+        "meats": "meat",
+        "sauces": "sauce",
+        "methods": "method",
+        "skills": "skill",
+        "ovens": "oven",
+        "pans": "pan",
+        "knives": "knife"
+      }
+    },
+    
+    "states": {
+      "Welcome": {
+        "type": "entry",
+        "responses": {
+          "greeting": "Welcome to the kitchen! I'm Chef Assistant, your personal culinary guide. Ready to create something delicious?",
+          "start_cooking": "Fantastic! Let's get cooking! I can teach you about many exciting cuisines:\n\n* Italian - pasta, pizza, and classic sauces\n* Chinese - stir-frying and wok techniques\n* Mexican - bold flavors and fresh ingredients\n* Indian - aromatic spices and curries\n* French - fundamental techniques and sauces\n* Baking - breads, cakes, and pastries\n\nWhat style of cooking interests you most?",
+          "question": "Great question! {answer}\n\nWould you like to learn more about this technique or explore a specific cuisine?",
+          "help": "Here's how I can help you become a better cook:\n* Say 'start cooking' to explore different cuisines\n* Ask questions about cooking techniques and ingredients\n* Use 'change cuisine' to try different styles\n* Type 'help' anytime to see these options",
+          "encouragement": "Thank you! I love helping people discover the joy of cooking. What culinary adventure should we start with?",
+          "unknown": "I'm not sure what you're looking for in the kitchen. Try saying 'start cooking' to see cuisines or 'help' for commands.",
+          "default": "Welcome to your personal cooking school! Say 'start cooking' to begin or 'help' to see what I can teach you."
+        },
+        "transitions": {
+          "greeting": "Welcome",
+          "start_cooking": "CuisineSelection",
+          "question": "Welcome",
+          "help": "Welcome",
+          "encouragement": "Welcome"
+        }
+      },
+      
+      "CuisineSelection": {
+        "type": "menu",
+        "responses": {
+          "question": "That's a wonderful question! {answer}\n\nDo you have more questions about cooking, or would you like to dive into a specific cuisine?",
+          "select_cuisine": "Excellent choice! Let me introduce you to {cuisine} cooking:\n\n{answer}\n\nWhat aspect of this cuisine would you like to explore first?",
+          "start_cooking": "You're already in cooking mode! Here are the cuisines I can teach you:\n\n* Italian - comfort food and classic techniques\n* Chinese - quick cooking and bold flavors\n* Mexican - vibrant spices and fresh ingredients\n* Indian - complex spice blends and aromatic dishes\n* French - foundational techniques and elegant presentations\n* Baking - precision and sweet creations\n\nWhich one calls to your taste buds?",
+          "greeting": "Hello fellow cook! We're choosing a cuisine to master. What style of cooking excites you?",
+          "help": "Here's what you can do in the kitchen:\n* Choose any cuisine by name (Italian, Chinese, etc.)\n* Ask questions about cooking techniques\n* Say 'change cuisine' to try different styles\n* Use 'recipe' to get specific dish instructions",
+          "encouragement": "I love your enthusiasm for cooking! That passion will make you an amazing chef. What cuisine should we master together?",
+          "confusion": "No worries at all! Cooking can seem overwhelming at first. Pick any cuisine that sounds tasty and I'll guide you through it step by step.",
+          "change_cuisine": "Perfect! Exploring different cuisines makes you a well-rounded cook. What new style would you like to try?",
+          "recipe": "I'd love to share recipes with you! First choose a cuisine, then I can give you specific dishes to try.",
+          "techniques": "I'll teach you all the essential techniques! Pick a cuisine first, and I'll show you the key methods for that style.",
+          "exit": "Thanks for visiting the kitchen! Come back anytime to continue your culinary journey.",
+          "unknown": "I'm not quite sure what you're hungry for. Try choosing a cuisine like 'Italian' or 'Chinese'.",
+          "default": "Time to choose your culinary adventure! Pick from: Italian, Chinese, Mexican, Indian, French, or Baking."
+        },
+        "transitions": {
+          "question": "CuisineSelection",
+          "select_cuisine": "Cooking",
+          "start_cooking": "CuisineSelection",
+          "greeting": "CuisineSelection",
+          "help": "CuisineSelection",
+          "encouragement": "CuisineSelection",
+          "confusion": "CuisineSelection",
+          "change_cuisine": "CuisineSelection",
+          "recipe": "CuisineSelection",
+          "techniques": "CuisineSelection",
+          "exit": "Welcome"
+        }
+      },
+      
+      "Cooking": {
+        "type": "interactive",
+        "responses": {
+          "question": "That's an excellent culinary question! Here's what every good cook should know:\n\n{answer}\n\nDoes that help? Feel free to ask more about cooking techniques or ingredients.",
+          "select_cuisine": "Great choice! Let me switch us over to {cuisine} cooking:\n\n{answer}\n\nWhat dish or technique from this cuisine would you like to master?",
+          "change_cuisine": "Absolutely! Variety is the spice of life. What new cuisine would you like to explore?",
+          "greeting": "Hey there, chef! We're in the middle of a cooking lesson. Want to continue learning or change to a different cuisine?",
+          "help": "While we're cooking, you can:\n* Ask specific questions about techniques or ingredients\n* Say 'change cuisine' to try different styles\n* Use 'recipe' to get step-by-step instructions\n* Choose any cuisine name to jump to it directly",
+          "recipe": "Here's a delicious recipe to try:\n\n{answer}\n\nDoes this sound good? Any questions about the ingredients or cooking steps?",
+          "techniques": "Let me show you the essential techniques for this cuisine:\n\n{answer}\n\nWhich technique would you like to practice first? Any questions about the methods?",
+          "encouragement": "I'm so glad you're enjoying the cooking lessons! Your enthusiasm will make you a fantastic chef. What should we cook next?",
+          "confusion": "That's completely normal! Cooking takes practice and patience. Let me break it down into simpler steps, or we could try an easier cuisine if you prefer.",
+          "start_cooking": "We're already cooking up a storm! Feel free to ask more questions about this cuisine or say 'change cuisine' to try something different.",
+          "exit": "What a wonderful cooking session! You're well on your way to becoming a great chef. Keep practicing those techniques!",
+          "unknown": "I'm not sure what you'd like to cook next. Feel free to ask specific questions about this cuisine or say 'change cuisine' to try something else.",
+          "default": "I'm here to help you master this cuisine! What cooking technique or dish would you like to learn about?"
+        },
+        "transitions": {
+          "question": "Cooking",
+          "select_cuisine": "Cooking",
+          "change_cuisine": "CuisineSelection",
+          "greeting": "Cooking",
+          "help": "Cooking",
+          "recipe": "Cooking",
+          "techniques": "Cooking",
+          "encouragement": "Cooking",
+          "confusion": "Cooking",
+          "start_cooking": "Cooking",
+          "exit": "Welcome"
+        }
+      }
+    },
+    
+    "knowledge_base": {
+      "italian": "Italian Cuisine Fundamentals:\n\n* Pasta - fresh vs dried, proper cooking techniques\n* Sauces - marinara, alfredo, pesto, carbonara\n* Cheese - parmesan, mozzarella, ricotta applications\n* Herbs - basil, oregano, parsley for authentic flavors\n* Olive oil - the foundation of Italian cooking",
+      
+      "chinese": "Chinese Cooking Essentials:\n\n* Wok techniques - high heat, quick cooking\n* Stir-frying - constant motion, proper oil temperature\n* Sauces - soy sauce, oyster sauce, black bean\n* Aromatics - ginger, garlic, scallions\n* Rice - proper steaming and fried rice techniques",
+      
+      "mexican": "Mexican Cuisine Basics:\n\n* Chiles - poblano, jalapeño, chipotle for heat and flavor\n* Herbs - cilantro, epazote, Mexican oregano\n* Techniques - roasting, charring, slow braising\n* Salsas - fresh, cooked, and complex flavor building\n* Corn - tortillas, masa, and traditional preparations",
+      
+      "indian": "Indian Cooking Fundamentals:\n\n* Spices - whole vs ground, tempering techniques\n* Masalas - garam masala, curry powder, custom blends\n* Techniques - slow cooking, layering flavors\n* Rice - basmati preparation and biryani methods\n* Breads - naan, roti, and flatbread techniques",
+      
+      "french": "French Culinary Techniques:\n\n* Mother sauces - béchamel, velouté, espagnole, hollandaise\n* Knife skills - julienne, brunoise, chiffonade cuts\n* Cooking methods - braising, confit, sautéing\n* Stocks - building flavor foundations\n* Mise en place - preparation and organization",
+      
+      "baking": "Baking Fundamentals:\n\n* Measurements - precision and accuracy are key\n* Leavening - yeast, baking powder, baking soda\n* Temperatures - oven heat and ingredient temperatures\n* Mixing - creaming, folding, kneading techniques\n* Timing - proofing, baking, and cooling stages",
+      
+      "knife": "Essential Knife Skills:\n\n* Grip - proper hand position and control\n* Cuts - dice, mince, chop, slice techniques\n* Safety - keeping fingers safe while cutting\n* Maintenance - sharpening and proper care\n* Different knives for different tasks",
+      
+      "seasoning": "Seasoning and Flavor Building:\n\n* Salt - enhances natural flavors, timing matters\n* Acid - lemon, vinegar, wine for brightness\n* Fat - carries flavors, adds richness\n* Heat - spices and peppers for complexity\n* Herbs - fresh vs dried, when to add them",
+      
+      "sauce": "Basic Sauce Making:\n\n* Roux - flour and fat base for thickening\n* Reductions - concentrating flavors through cooking\n* Emulsions - combining oil and water-based ingredients\n* Pan sauces - using fond for quick gravies\n* Consistency - achieving proper thickness",
+      
+      "pasta": "Perfect Pasta Technique:\n\n* Water - lots of salted, rapidly boiling water\n* Timing - al dente texture, not overcooked\n* Sauce pairing - matching shapes with sauces\n* Finishing - combining pasta and sauce properly\n* Fresh vs dried - when to use each type",
+      
+      "rice": "Rice Cooking Methods:\n\n* Absorption method - proper water ratios\n* Steaming - gentle, even cooking\n* Fried rice - day-old rice works best\n* Risotto - slow stirring, gradual liquid addition\n* Different varieties require different techniques",
+      
+      "meat": "Meat Cooking Fundamentals:\n\n* Temperature - internal doneness guidelines\n* Resting - allowing juices to redistribute\n* Searing - developing flavor through browning\n* Marinating - tenderizing and flavor infusion\n* Different cuts require different methods"
+    },
+    
+    "nlp_settings": {
+      "enable_sentiment": true,
+      "enable_pos_tagging": true,
+      "enable_lemmatization": true,
+      "enable_entity_extraction": true
+    }
+  }

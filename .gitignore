@@ -1,0 +1,159 @@
+# Build directories
+build/
+Debug/
+Release/
+x64/
+install/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+compile_commands.json
+
+# Visual Studio files
+.vs/
+*.vcxproj.user
+*.vcxproj.filters.user
+*.sln.docstates
+*.suo
+*.user
+*.userosscache
+*.sln.docstates.json
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Compiled Object files
+*.o
+*.obj
+*.lo
+*.slo
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.ilk
+
+# Qt-MOC
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qm
+.qmake.cache
+.qmake.stash
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.moc
+
+# CMake
+CMakeLists.txt.user
+CMakeUserPresets.json
+
+# CLion
+.idea/
+
+# Conan
+conanbuildinfo.cmake
+conaninfo.txt
+conandata.yml
+
+# vcpkg
+vcpkg_installed/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Package files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Project specific
+# Keep config files but ignore any local overrides
+config/*_local.json
+config/user_*.json
+
+# Build artifacts specific to this project
+FSMChatBotEnhanced.dir/
+*.tlog/
+*.recipe
+*.Build.CppClean.log
+
+# Test results
+Testing/
+test_results/
+
+# Documentation build
+docs/build/
+docs/_build/
+
+# IDE specific
+*.swp
+*.swo
+*~
+.project
+.cproject
+.settings/
+
+# Profiling
+*.prof
+*.gprof

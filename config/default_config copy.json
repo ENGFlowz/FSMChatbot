@@ -1,0 +1,241 @@
+{
+  "chatbot_metadata": {
+    "name": "AI Assistant",
+    "version": "2.0",
+    "domain": "Computer Science Education",
+    "description": "Modern, conversational AI tutor with natural language understanding"
+  },
+  "engine": {
+    "name": "FSM ChatBot Enhanced",
+    "version": "3.0.0",
+    "description": "Advanced C++ FSM chatbot with enhanced NLP, dialog management, and scriptable interactions",
+    "default_state": "Welcome",
+    "classification_method": "keyword",
+    "use_advanced_nlp": true,
+    "use_stemming": true,
+    "unknown_threshold": 0.2,
+    "show_debug_info": true,
+    "show_processing_time": true
+  },
+  
+  "intents": {
+    "greeting": {
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon"],
+      "patterns": ["\\b(hello|hi|hey)\\b"],
+      "confidence_threshold": 0.3,
+      "priority": 5,
+      "training_examples": [
+        "hello there",
+        "hi how are you",
+        "hey what's up",
+        "good morning",
+        "good afternoon",
+        "howdy",
+        "howdy"
+      ]
+    },
+    
+    "start_learning": {
+      "keywords": ["start", "learn", "begin", "study", "teach"],
+      "patterns": ["start\\s+learning", "begin\\s+study", "teach\\s+me"],
+      "confidence_threshold": 0.4,
+      "priority": 8,
+      "training_examples": [
+        "I want to start learning",
+        "let's begin studying",
+        "teach me something",
+        "I'd like to learn",
+        "start the lesson",
+        "begin tutorial",
+        "show me how to learn"
+      ]
+    },
+    
+    "select_topic": {
+      "keywords": ["sorting", "algorithms", "data structures", "oop", "programming"],
+      "patterns": ["(sorting|algorithms?|data\\s+structures?|oop|object.oriented|programming)"],
+      "confidence_threshold": 0.3
+    },
+    
+    "question": {
+      "keywords": ["what", "how", "why", "explain", "tell me"],
+      "patterns": ["(what|how|why)\\s+(?:is|are|does|do)\\s+(.+)", "explain\\s+(.+)"],
+      "confidence_threshold": 0.2,
+      "priority": 6,
+      "training_examples": [
+        "what is sorting",
+        "how does bubble sort work",
+        "why use quick sort",
+        "explain algorithms to me",
+        "tell me about data structures",
+        "what are the differences",
+        "how can I understand this",
+        "heap sort",
+        "merge sort",
+        "bubble sort",
+        "what else can you teach me about",
+        "what else can you teach",
+        "tell me more about this",
+        "what other topics",
+        "what about heap sort",
+        "explain heap sort",
+        "how does merge sort work"
+      ]
+    },
+    
+    "change_topic": {
+      "keywords": ["change", "different", "new topic", "another"],
+      "patterns": ["change\\s+topic", "new\\s+topic", "different\\s+topic"],
+      "confidence_threshold": 0.5,
+      "priority": 7,
+      "training_examples": [
+        "change topic",
+        "new topic please",
+        "different topic",
+        "another topic",
+        "let's change the subject",
+        "switch topics",
+        "pick a new topic"
+      ]
+    },
+    
+    "exit": {
+      "keywords": ["bye", "goodbye", "exit", "quit", "stop"],
+      "patterns": ["\\b(bye|goodbye|exit|quit|stop)\\b"],
+      "confidence_threshold": 0.6,
+      "priority": 9,
+      "training_examples": [
+        "bye",
+        "goodbye",
+        "exit",
+        "quit",
+        "stop",
+        "see you later",
+        "I'm done",
+        "that's all",
+        "end session"
+      ]
+    }
+  },
+  
+  "entities": {
+    "topics": {
+      "data_structures": ["data structures", "data structure", "arrays", "lists", "trees", "graphs", "stacks", "queues"],
+      "algorithms": ["algorithms", "algorithm", "sorting", "searching", "optimization", "bubble sort", "quick sort", "merge sort"],
+      "oop": ["object oriented", "oop", "classes", "inheritance", "polymorphism", "encapsulation"]
+    }
+  },
+  
+  "entity_mappings": {
+    "question_with_topic": {
+      "source_intent": "question",
+      "target_intent": "select_topic",
+      "entity_type": "topics",
+      "extract_entity_value": true
+    }
+  },
+  
+  "nlp_config": {
+    "lemma_rules": {
+      "algorithms": "algorithm",
+      "structures": "structure", 
+      "sorting": "sort",
+      "programming": "program",
+      "learning": "learn",
+      "teaching": "teach",
+      "computers": "computer",
+      "sciences": "science",
+      "languages": "language",
+      "functions": "function",
+      "variables": "variable",
+      "classes": "class",
+      "objects": "object",
+      "methods": "method",
+      "arrays": "array",
+      "trees": "tree",
+      "graphs": "graph",
+      "nodes": "node",
+      "running": "run",
+      "walking": "walk", 
+      "talking": "talk",
+      "better": "good",
+      "worse": "bad",
+      "faster": "fast"
+    }
+  },
+  
+  "states": {
+    "Welcome": {
+      "type": "entry",
+      "responses": {
+        "start_learning": "Great! Let's choose a topic to study. I can teach you about:\n- Algorithms - the logic behind problem-solving\n- Data Structures - how we organize information  \n- OOP - object-oriented programming concepts\nWhat interests you?",
+        "unknown": "Hey there! I'm your CS tutor. Not sure what you're looking for? Try 'start learning' or just ask me any Computer Science question!",
+        "default": "Welcome! I'm your CS tutor. Say 'start learning' to begin structured lessons, or just ask me any Computer Science question and I'll help!"
+      },
+      "transitions": {
+        "start_learning": "TopicSelection"
+      }
+    },
+    
+    "TopicSelection": {
+      "type": "menu",
+      "responses": {
+        "question": "Great question! {answer}\n\nWant to dive deeper into this topic, or curious about something else?",
+        "select_topic": "Excellent choice! Let's dive into {topic}. Here's what you should know:\n\n{answer}\n\nDo you have any questions about this topic?",
+        "start_learning": "Awesome! I love your enthusiasm. Here are the main areas I can help you with:\n• Algorithms - the logic behind problem-solving\n• Data Structures - how we organize information\n• OOP - object-oriented programming concepts\n\nWhat catches your interest?",
+        "greeting": "Hey there! Ready to explore some Computer Science? I can explain concepts, answer questions, or guide you through topics. What would you like to learn about?",
+        "exit": "Thanks for learning with me! Come back anytime to explore more CS topics.",
+        "unknown": "Hmm, I'm not quite sure what you're looking for. Try asking about algorithms, data structures, or OOP - or just ask me any CS question!",
+        "default": "I can help you with algorithms, data structures, or OOP. What interests you most, or do you have a specific question?"
+      },
+      "transitions": {
+        "question": "TopicSelection",
+        "select_topic": "Teaching",
+        "start_learning": "TopicSelection",
+        "greeting": "TopicSelection",
+        "exit": "Welcome"
+      }
+    },
+    
+    "Teaching": {
+      "type": "interactive",
+      "responses": {
+        "question": "That's a great question! Let me explain:\n\n{answer}\n\nDoes this help? Feel free to ask more questions or say 'change topic'.",
+        "select_topic": "I see you're interested in another topic! Since we're already in learning mode, let me tell you about {topic}:\n\n{answer}\n\nWhat would you like to know more about?",
+        "change_topic": "Sure thing! Let's explore something new. What would you like to learn about next?",
+        "greeting": "Hey! We're in the middle of a learning session. Want to continue with questions, or shall we 'change topic'?",
+        "unknown": "I didn't quite catch that. Try asking a specific question about this topic, or say 'change topic' if you want to explore something else.",
+        "default": "I'm here to answer your questions about this topic. Ask me anything, or say 'change topic' to study something else."
+      },
+      "transitions": {
+        "question": "Teaching",
+        "select_topic": "Teaching",
+        "change_topic": "TopicSelection",
+        "new_topic": "TopicSelection"
+      }
+    }
+  },
+  
+  "knowledge_base": {
+    "sorting": "Sorting Algorithms:\n- Bubble Sort: O(n²) time complexity, simple but inefficient for large datasets\n- Quick Sort: O(n log n) average case, uses divide-and-conquer strategy\n- Merge Sort: O(n log n) guaranteed, stable sort with consistent performance\n- Heap Sort: O(n log n) worst case, in-place sorting algorithm",
+    
+    "algorithm": "Algorithms are step-by-step procedures for solving computational problems efficiently. They have defined inputs, outputs, and a finite number of steps.",
+    
+    "data": "Data Structures:\n- Arrays: Fixed size, O(1) random access, contiguous memory\n- Linked Lists: Dynamic size, O(n) search, efficient insertion/deletion\n- Trees: Hierarchical structure, O(log n) operations in balanced trees\n- Hash Tables: O(1) average case for search, insert, delete operations",
+    
+    "structure": "Data structures organize and store data in memory to enable efficient access, modification, and algorithms implementation.",
+    
+    "oop": "Object-Oriented Programming Principles:\n- Encapsulation: Data hiding and bundling data with methods\n- Inheritance: Code reuse through is-a relationships and class hierarchies\n- Polymorphism: Same interface, different implementations (runtime binding)\n- Abstraction: Hiding complex implementation details behind simple interfaces",
+    
+    "complexity": "Time complexity measures how algorithm performance scales with input size using Big O notation. Space complexity measures memory usage. Common complexities: O(1), O(log n), O(n), O(n log n), O(n²).",
+    
+    "recursion": "Recursion is when a function calls itself. Essential components: base case (stopping condition) and recursive case (progress toward base case). Used in tree traversals, dynamic programming, and divide-and-conquer algorithms."
+  },
+  
+  "nlp_settings": {
+    "enable_sentiment": true,
+    "enable_pos_tagging": true,
+    "enable_lemmatization": true,
+    "enable_entity_extraction": true
+  }
+}

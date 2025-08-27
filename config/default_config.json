@@ -1,0 +1,362 @@
+{
+  "engine": {
+    "name": "AI Assistant",
+    "version": "2.0",
+    "domain": "Computer Science Education",
+    "description": "Modern, conversational AI tutor with natural language understanding",
+    "default_state": "Welcome",
+    "classification_method": "keyword",
+    "use_advanced_nlp": true,
+    "use_stemming": true,
+    "unknown_threshold": 0.2,
+    "show_debug_info": false,
+    "show_processing_time": false
+  },
+  
+  "intents": {
+    "greeting": {
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "greetings", "what's up", "howdy", "yo"],
+      "patterns": ["\\b(hello|hi|hey|greetings|howdy|yo)\\b"],
+      "confidence_threshold": 0.3,
+      "priority": 5,
+      "training_examples": [
+        "hello there",
+        "hi how are you",
+        "hey what's up",
+        "good morning",
+        "good afternoon",
+        "howdy partner",
+        "greetings human",
+        "yo what's good",
+        "sup",
+        "hiya"
+      ]
+    },
+    
+    "start_learning": {
+      "keywords": ["start", "learn", "begin", "study", "teach", "tutorial", "lesson", "course", "training","yes"],
+      "patterns": ["start\\s+learning", "begin\\s+study", "teach\\s+me", "show\\s+me", "I\\s+want\\s+to\\s+learn"],
+      "confidence_threshold": 0.4,
+      "priority": 8,
+      "training_examples": [
+        "I want to start learning",
+        "let's begin studying",
+        "teach me something",
+        "I'd like to learn",
+        "start the lesson",
+        "begin tutorial",
+        "show me how to learn",
+        "give me a course",
+        "train me",
+        "educate me please"
+      ]
+    },
+    
+    "select_topic": {
+      "keywords": ["sorting", "algorithms", "data structures", "oop", "programming", "complexity", "recursion", "trees", "graphs", "arrays", "searching", "hash tables", "stacks", "queues"],
+      "patterns": ["(sorting|algorithms?|data\\s+structures?|oop|object.oriented|programming|complexity|recursion|searching|hash|stacks?|queues?)"],
+      "confidence_threshold": 0.3
+    },
+    
+    "question": {
+      "keywords": ["what", "how", "why", "explain", "tell me", "describe", "define", "show", "demonstrate"],
+      "patterns": ["(what|how|why)\\s+(?:is|are|does|do)\\s+(.+)", "explain\\s+(.+)", "tell\\s+me\\s+about", "describe\\s+(.+)"],
+      "confidence_threshold": 0.2,
+      "priority": 6,
+      "training_examples": [
+        "what is sorting",
+        "how does bubble sort work",
+        "why use quick sort",
+        "explain algorithms to me",
+        "tell me about data structures",
+        "what are the differences",
+        "how can I understand this",
+        "describe heap sort",
+        "what's the point of recursion",
+        "show me how trees work",
+        "demonstrate merge sort",
+        "define polymorphism",
+        "what makes algorithms efficient"
+      ]
+    },
+    
+    "change_topic": {
+      "keywords": ["change", "different", "new topic", "another", "switch", "move on", "next"],
+      "patterns": ["change\\s+topic", "new\\s+topic", "different\\s+topic", "switch\\s+topics", "move\\s+on"],
+      "confidence_threshold": 0.5,
+      "priority": 7,
+      "training_examples": [
+        "change topic",
+        "new topic please",
+        "different topic",
+        "another topic",
+        "let's change the subject",
+        "switch topics",
+        "pick a new topic",
+        "move on to something else",
+        "I'm bored with this",
+        "something different please"
+      ]
+    },
+    
+    "help": {
+      "keywords": ["help", "commands", "what can you do", "options", "menu"],
+      "patterns": ["help", "commands", "what\\s+can\\s+you\\s+do", "options", "menu"],
+      "confidence_threshold": 0.6,
+      "priority": 8,
+      "training_examples": [
+        "help",
+        "what commands do you have",
+        "what can you do",
+        "show me options",
+        "menu",
+        "what topics",
+        "list commands"
+      ]
+    },
+    
+    "examples": {
+      "keywords": ["example", "examples", "show me", "demonstrate", "sample"],
+      "patterns": ["example", "examples", "show\\s+me\\s+example", "demonstrate", "sample"],
+      "confidence_threshold": 0.5,
+      "priority": 6,
+      "training_examples": [
+        "give me an example",
+        "show me examples",
+        "can you demonstrate",
+        "sample code",
+        "example of this"
+      ]
+    },
+    
+    "encouragement": {
+      "keywords": ["thanks", "thank you", "awesome", "cool", "nice", "great", "amazing", "helpful"],
+      "patterns": ["(thanks?|thank\\s+you|awesome|cool|nice|great|amazing|helpful)"],
+      "confidence_threshold": 0.4,
+      "priority": 4,
+      "training_examples": [
+        "thanks",
+        "thank you",
+        "that's awesome",
+        "cool explanation",
+        "nice work",
+        "great job",
+        "amazing",
+        "very helpful",
+        "appreciate it",
+        "you're the best"
+      ]
+    },
+    
+    "confusion": {
+      "keywords": ["confused", "lost", "don't understand", "unclear", "hard", "difficult", "complicated"],
+      "patterns": ["(confused|lost|don't\\s+understand|unclear|hard|difficult|complicated)"],
+      "confidence_threshold": 0.4,
+      "priority": 6,
+      "training_examples": [
+        "I'm confused",
+        "I'm lost",
+        "I don't understand",
+        "this is unclear",
+        "too hard",
+        "very difficult",
+        "too complicated",
+        "makes no sense",
+        "can you simplify",
+        "I need help"
+      ]
+    },
+    
+    "exit": {
+      "keywords": ["bye", "goodbye", "exit", "quit", "stop", "done", "finished", "later"],
+      "patterns": ["\\b(bye|goodbye|exit|quit|stop|done|finished|later)\\b"],
+      "confidence_threshold": 0.6,
+      "priority": 9,
+      "training_examples": [
+        "bye",
+        "goodbye",
+        "exit",
+        "quit",
+        "stop",
+        "see you later",
+        "I'm done",
+        "that's all",
+        "end session",
+        "finished learning",
+        "gotta go",
+        "catch you later"
+      ]
+    }
+  },
+  
+  "entities": {
+    "topics": {
+      "data_structures": ["data structures", "data structure", "arrays", "lists", "trees", "graphs", "stacks", "queues", "hash tables", "heaps", "linked lists"],
+      "algorithms": ["algorithms", "algorithm", "sorting", "searching", "optimization", "bubble sort", "quick sort", "merge sort", "heap sort", "binary search", "linear search"],
+      "oop": ["object oriented", "oop", "classes", "inheritance", "polymorphism", "encapsulation", "abstraction", "methods", "objects", "constructors"],
+      "complexity": ["time complexity", "space complexity", "big o", "efficiency", "performance", "optimization", "analysis"],
+      "recursion": ["recursion", "recursive", "base case", "recursive case", "stack overflow", "divide and conquer"]
+    }
+  },
+  
+  "entity_mappings": {
+    "question_with_topic": {
+      "source_intent": "question",
+      "target_intent": "select_topic",
+      "entity_type": "topics",
+      "extract_entity_value": true
+    }
+  },
+  
+  "nlp_config": {
+    "lemma_rules": {
+      "algorithms": "algorithm",
+      "structures": "structure", 
+      "sorting": "sort",
+      "programming": "program",
+      "learning": "learn",
+      "teaching": "teach",
+      "computers": "computer",
+      "sciences": "science",
+      "languages": "language",
+      "functions": "function",
+      "variables": "variable",
+      "classes": "class",
+      "objects": "object",
+      "methods": "method",
+      "arrays": "array",
+      "trees": "tree",
+      "graphs": "graph",
+      "nodes": "node",
+      "running": "run",
+      "walking": "walk", 
+      "talking": "talk",
+      "better": "good",
+      "worse": "bad",
+      "faster": "fast",
+      "complexities": "complexity",
+      "recursions": "recursion",
+      "searching": "search",
+      "examples": "example"
+    }
+  },
+  
+  "states": {
+    "Welcome": {
+      "type": "entry",
+      "responses": {
+        "greeting": "Hey there! I'm your CS tutor and I'm excited to help you learn computer science. Ready to dive in?",
+        "start_learning": "Awesome! I can teach you about several fascinating areas of computer science:\n\n* Algorithms - problem-solving techniques\n* Data Structures - ways to organize information\n* OOP - object-oriented programming concepts\n* Complexity - analyzing performance\n* Recursion - functions calling themselves\n\nWhat catches your interest?",
+        "question": "Great question! {answer}\n\nWould you like to explore this topic further or try something different?",
+        "help": "Here's what I can help you with:\n* Say 'start learning' to see available topics\n* Ask questions about any CS concept I cover\n* Use 'change topic' to switch subjects\n* Type 'help' anytime to see these options",
+        "encouragement": "Thanks! I really enjoy helping students learn. What topic would you like to explore today?",
+        "unknown": "I'm not sure what you're looking for. Try saying 'start learning' to see topics or 'help' for commands.",
+        "default": "Welcome! I'm here to teach you computer science. Say 'start learning' to begin or 'help' to see what I can do."
+      },
+      "transitions": {
+        "greeting": "Welcome",
+        "start_learning": "TopicSelection",
+        "question": "Welcome",
+        "help": "Welcome",
+        "encouragement": "Welcome"
+      }
+    },
+    
+    "TopicSelection": {
+      "type": "menu",
+      "responses": {
+        "question": "That's a really good question! {answer}\n\nDo you have more questions about this, or would you like to explore a different topic?",
+        "select_topic": "Excellent choice! Let me tell you about {topic}:\n\n{answer}\n\nWhat would you like to know more about?",
+        "start_learning": "You're already in learning mode! Here are the topics I can teach:\n\n* Algorithms - problem-solving techniques\n* Data Structures - organizing information efficiently\n* OOP - object-oriented programming principles\n* Complexity - performance analysis\n* Recursion - self-referencing functions\n\nWhich one interests you most?",
+        "greeting": "Hello! We're in topic selection mode. What area of computer science would you like to study?",
+        "help": "Here's what you can do:\n* Choose any topic by name (algorithms, data structures, etc.)\n* Ask questions about concepts\n* Say 'change topic' to switch subjects\n* Use 'examples' to see demonstrations",
+        "encouragement": "I love your enthusiasm! That attitude will take you far in programming. What topic should we tackle next?",
+        "confusion": "No worries at all! These concepts can be challenging at first. Pick any topic that sounds interesting and I'll break it down into simple steps.",
+        "change_topic": "Sure thing! Variety keeps learning interesting. What new topic would you like to explore?",
+        "examples": "I'd be happy to show examples! First pick a topic, then I can demonstrate specific concepts for you.",
+        "exit": "Thanks for this great learning session! Feel free to come back anytime to continue exploring computer science.",
+        "unknown": "I'm not quite sure what you're looking for. Try choosing a topic name like 'algorithms' or 'data structures'.",
+        "default": "We're ready to pick a topic! Choose from: algorithms, data structures, OOP, complexity, or recursion."
+      },
+      "transitions": {
+        "question": "TopicSelection",
+        "select_topic": "Teaching",
+        "start_learning": "TopicSelection",
+        "greeting": "TopicSelection",
+        "help": "TopicSelection",
+        "encouragement": "TopicSelection",
+        "confusion": "TopicSelection",
+        "change_topic": "TopicSelection",
+        "examples": "TopicSelection",
+        "exit": "Welcome"
+      }
+    },
+    
+    "Teaching": {
+      "type": "interactive",
+      "responses": {
+        "question": "That's an excellent question! Here's what you need to know:\n\n{answer}\n\nDoes that make sense? Feel free to ask more questions about this topic.",
+        "select_topic": "Great choice! Let me switch us over to {topic}:\n\n{answer}\n\nWhat aspect of this would you like to dive deeper into?",
+        "change_topic": "Absolutely! What new topic would you like to explore?",
+        "greeting": "Hey! We're in the middle of a learning session. Want to continue with questions or change to a different topic?",
+        "help": "While we're learning, you can:\n* Ask specific questions about the current topic\n* Say 'change topic' to switch subjects\n* Use 'examples' to see code demonstrations\n* Choose any topic name to jump to it directly",
+        "examples": "Here's a practical example to illustrate the concept:\n\n{answer}\n\nDoes this help clarify things? Any questions about this example?",
+        "encouragement": "I'm so glad this is helpful! Your curiosity and questions show you're really thinking like a programmer. What should we explore next?",
+        "confusion": "That's totally understandable! These concepts can be tricky at first. Let me try explaining it differently, or we could switch to an easier topic if you prefer.",
+        "start_learning": "We're already deep in learning mode! Feel free to ask more questions about this topic or say 'change topic' to try something different.",
+        "exit": "What a fantastic learning session! You asked really thoughtful questions. Keep that curiosity going!",
+        "unknown": "I'm not sure what you're trying to ask. Feel free to ask specific questions about this topic or say 'change topic' if you want to try something else.",
+        "default": "I'm here to answer any questions about this topic. What would you like to know more about?"
+      },
+      "transitions": {
+        "question": "Teaching",
+        "select_topic": "Teaching",
+        "change_topic": "TopicSelection",
+        "greeting": "Teaching",
+        "help": "Teaching",
+        "examples": "Teaching",
+        "encouragement": "Teaching",
+        "confusion": "Teaching",
+        "start_learning": "Teaching",
+        "exit": "Welcome"
+      }
+    }
+  },
+  
+  "knowledge_base": {
+    "sorting": "Sorting Algorithms:\n\n* Bubble Sort: O(n²) - compares adjacent elements\n* Quick Sort: O(n log n) - divide and conquer\n* Merge Sort: O(n log n) - splits then merges\n* Heap Sort: O(n log n) - uses heap structure",
+    
+    "algorithm": "Algorithms are step-by-step problem-solving procedures:\n\n* Have defined inputs and outputs\n* Finite sequence of clear steps\n* Must terminate in finite time\n* Goal: find efficient solutions",
+    
+    "data": "Data Structures organize information:\n\n* Arrays: Fixed size, O(1) access\n* Linked Lists: Dynamic, O(n) search\n* Trees: Hierarchical, O(log n) balanced\n* Hash Tables: O(1) average lookup",
+    
+    "structure": "Choose data structures by use case:\n\n* Random access: Arrays\n* Frequent insertions: Linked Lists\n* Hierarchical data: Trees\n* Key-value lookup: Hash Tables",
+    
+    "oop": "Object-Oriented Programming principles:\n\n* Encapsulation: Bundle data with methods\n* Inheritance: Build from existing classes\n* Polymorphism: Same interface, different behavior\n* Abstraction: Hide implementation details",
+    
+    "complexity": "Performance analysis:\n\n* O(1): Constant time\n* O(log n): Logarithmic\n* O(n): Linear\n* O(n log n): Efficient algorithms\n* O(n²): Quadratic (slower)",
+    
+    "recursion": "Functions calling themselves:\n\n* Base case: When to stop\n* Recursive case: Call with simpler input\n* Must progress toward base case\n* Good for: trees, math sequences, divide-conquer",
+    
+    "searching": "Search Algorithms:\n\n* Linear Search: O(n) - check each element\n* Binary Search: O(log n) - requires sorted data\n* Hash Search: O(1) average - use hash tables",
+    
+    "trees": "Tree Data Structure:\n\n* Nodes connected hierarchically\n* Root at top, leaves at bottom\n* Binary trees: max 2 children per node\n* BST: left < parent < right for fast search",
+    
+    "graphs": "Graph Data Structure:\n\n* Nodes (vertices) connected by edges\n* Directed or undirected\n* Used for: networks, maps, social connections\n* Algorithms: DFS, BFS, shortest path",
+    
+    "stacks": "Stack (LIFO - Last In, First Out):\n\n* Push: add to top\n* Pop: remove from top\n* Peek: view top without removing\n* Uses: function calls, undo operations, parsing",
+    
+    "queues": "Queue (FIFO - First In, First Out):\n\n* Enqueue: add to rear\n* Dequeue: remove from front\n* Uses: task scheduling, breadth-first search",
+    
+    "arrays": "Arrays store elements in sequence:\n\n* Fixed size in most languages\n* O(1) random access by index\n* O(n) insertion/deletion in middle\n* Good for: known size data, frequent access",
+    
+    "hash": "Hash Tables use key-value pairs:\n\n* Hash function maps keys to indices\n* O(1) average insert/search/delete\n* Handle collisions with chaining or probing\n* Uses: dictionaries, caches, databases"
+  },
+  
+  "nlp_settings": {
+    "enable_sentiment": true,
+    "enable_pos_tagging": true,
+    "enable_lemmatization": true,
+    "enable_entity_extraction": true
+  }
+}
